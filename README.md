@@ -1,6 +1,6 @@
 # Remma support website
 
-Published to GitHub Pages on December 1, 2026 from [hakanoo/remma-website](https://github.com/hakanoo/remma-website). The support and privacy pages were opened successfully at the default GitHub Pages address before configuring the custom domain. GitHub has saved `remma.hakanonder.dev` as the custom domain; DNS, its HTTPS certificate, and email routing are still pending. The addresses below are not yet verified live on the custom domain:
+Published to GitHub Pages on December 1, 2026 from [hakanoo/remma-website](https://github.com/hakanoo/remma-website). Both pages are verified live at the custom HTTPS addresses below. The CNAME resolves to GitHub Pages, the certificate is usable, and HTTPS enforcement is enabled. The email address remains pending mail setup.
 
 | Purpose | Address |
 | --- | --- |
@@ -14,7 +14,7 @@ Buildless HTML/CSS with Remma's existing app icon. No JavaScript, analytics, coo
 
 The separate public repository [hakanoo/remma-website](https://github.com/hakanoo/remma-website) contains the contents of this `website/` directory at its root. The Remma application repository remains private. The workflow is at `.github/workflows/pages.yml` in that standalone repository, with `dist/` alongside it. Commits to `dist/` on `main` deploy automatically.
 
-Completed: repository creation, source upload, GitHub Actions Pages publishing, first successful deployment, public support/privacy page checks, and the custom-domain setting. Remaining steps begin with DNS setup and certificate validation. The list below documents the full setup for reference.
+Completed: repository creation, source upload, GitHub Actions Pages publishing, successful deployment, custom domain and CNAME setup, HTTPS enforcement, public support/privacy page checks, and the custom 404. Email setup and device checks remain. The list below documents the full hosting setup for reference.
 
 1. Create the website repository and upload this directory's contents, including the hidden `.github/` directory and `dist/.nojekyll`, on `main`.
 2. In repository Settings → Pages, select **GitHub Actions** as the publishing source.
@@ -30,6 +30,8 @@ GitHub's current [static-site starter](https://github.com/actions/starter-workfl
 
 Public Google DNS lookup on December 1, 2026 found `launch1.spaceship.net` and `launch2.spaceship.net` as the nameservers for `hakanonder.dev`. It returned no MX records for that domain and no CNAME for `remma.hakanonder.dev` at that time.
 
+The CNAME below was subsequently added in Spaceship with a 30-minute TTL and confirmed through public Google DNS. No nameservers or unrelated records were changed.
+
 In Spaceship's DNS manager for `hakanonder.dev`, add:
 
 | Type | Host | Value | TTL |
@@ -40,7 +42,9 @@ Set GitHub's custom-domain setting before pointing DNS to it. The CNAME target i
 
 ## Email setup
 
-The destination inbox and whether outgoing replies must use `remma@hakanonder.dev` still need to be chosen. No mailbox, forwarding rule, or test message has been created or sent.
+Incoming mail and replies from `remma@hakanonder.dev` are pending mail-provider setup. No mailbox, forwarding rule, or test message has been created or sent. Receiving-inbox details are recorded only in the local release notes. A Spaceship forwarding rule was inspected but not saved, because incoming-only forwarding would not provide the requested sending identity.
+
+Next: sign in to the mail administrator account and configure the new domain/address using the existing account structure. Prefer an alias on an existing inbox, without creating another paid user. Verify the domain, activate mail with the provider's exact DNS records, configure SPF/DKIM, and add the sending identity. Authentication and account structure still need verification. Google's [domain guidance](https://knowledge.workspace.google.com/admin/domains/add-a-user-alias-domain-or-secondary-domain) and [alias guidance](https://knowledge.workspace.google.com/admin/users/add-or-delete-an-alternate-email-address-email-alias) describe the available options. The alternatives below are retained for reference.
 
 - For incoming forwarding, use Spaceship's domain email-forwarding feature to route the exact `remma` address to the chosen inbox. Verify any destination challenge and let the provider configure its required mail records. Spaceship documents free domain forwarding in its [domain-management guide](https://www.spaceship.com/blog/dd-domain-name-portfolio-management/).
 - To send replies from `remma@hakanonder.dev`, configure an authenticated mailbox or a supported sending alias with the chosen mail provider. Forwarding alone does not configure outbound sending. If reusing Google Workspace from Pausi, confirm the existing plan and domain/alias configuration first; do not copy Pausi's MX record without configuring the new domain in the mail service.
@@ -63,7 +67,7 @@ Once the website and mailbox are verified, set these existing keys in `App/Info.
 <string>https://remma.hakanonder.dev/privacy/</string>
 ```
 
-They remain unchanged in this preparation to avoid exposing unverified destinations in the app. Then run the release preflight, relevant tests, and app build, and check Help/Privacy links on a device. A fresh release archive is required after changing bundled configuration.
+The support and privacy URL keys are now configured in `App/Info.plist`. The email key remains empty until mail activation. Run the release preflight, relevant tests, and app build after configuration changes, and check Help/Privacy links on a device. A fresh release archive is required after changing bundled configuration.
 
 ## Local preview and checks
 
@@ -80,5 +84,6 @@ Verified during preparation:
 - Followed the navigation to the privacy page and inspected its 320px layout; no horizontal overflow.
 - Reviewed CSS for readable body type, at least 44px primary navigation/contact targets, visible keyboard focus, native disclosure controls, and light/dark color tokens.
 - GitHub Pages deployment [46644657134](https://github.com/hakanoo/remma-website/actions/runs/46644657134) succeeded. Opened the public support page and followed its navigation to the public privacy page before configuring the custom domain.
+- After DNS activation, opened both custom-domain pages in the browser. Separate HTTP checks returned 200 for support and privacy, 404 with the custom error page for an unknown path, and an HTTPS redirect from HTTP. GitHub confirmed a usable certificate and HTTPS enforcement was enabled.
 
-UX review: direct contact and native questions are easy to discover; text reflows at the inspected widths. No blocking layout issue was found. Dark appearance, browser text enlargement, full VoiceOver use, email delivery, and custom-domain HTTPS have not been verified. No unrelated app UI changes were made. The app was not rebuilt because this work changes only website files.
+UX review: direct contact and native questions are easy to discover; text reflows at the inspected widths. No blocking layout issue was found. Dark appearance, browser text enlargement, full VoiceOver use, and email delivery have not been verified. App changes only populate the existing support/privacy links; the contact-email link remains hidden pending activation.
