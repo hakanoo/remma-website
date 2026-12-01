@@ -1,6 +1,6 @@
 # Remma support website
 
-Prepared on December 1, 2026. Publication, custom-domain activation, and email routing are pending. These are intended addresses, not verified live services:
+Published to GitHub Pages on December 1, 2026 from [hakanoo/remma-website](https://github.com/hakanoo/remma-website). The support and privacy pages were opened successfully at the default GitHub Pages address before configuring the custom domain. GitHub has saved `remma.hakanonder.dev` as the custom domain; DNS, its HTTPS certificate, and email routing are still pending. The addresses below are not yet verified live on the custom domain:
 
 | Purpose | Address |
 | --- | --- |
@@ -12,7 +12,9 @@ Buildless HTML/CSS with Remma's existing app icon. No JavaScript, analytics, coo
 
 ## Publish on GitHub
 
-Use a separate public repository, suggested name `hakanoo/remma-website`, containing the contents of this `website/` directory at its root. Keep the Remma application repository private. Do not change the app repository's visibility. The included workflow belongs at `.github/workflows/pages.yml` in that standalone repository, with `dist/` alongside it.
+The separate public repository [hakanoo/remma-website](https://github.com/hakanoo/remma-website) contains the contents of this `website/` directory at its root. The Remma application repository remains private. The workflow is at `.github/workflows/pages.yml` in that standalone repository, with `dist/` alongside it. Commits to `dist/` on `main` deploy automatically.
+
+Completed: repository creation, source upload, GitHub Actions Pages publishing, first successful deployment, public support/privacy page checks, and the custom-domain setting. Remaining steps begin with DNS setup and certificate validation. The list below documents the full setup for reference.
 
 1. Create the website repository and upload this directory's contents, including the hidden `.github/` directory and `dist/.nojekyll`, on `main`.
 2. In repository Settings → Pages, select **GitHub Actions** as the publishing source.
@@ -77,5 +79,6 @@ Verified during preparation:
 - Inspected rendered support screenshots at 1280px and 320px widths. Both had no horizontal overflow. Opened the notification FAQ and verified expanded content in the accessibility tree.
 - Followed the navigation to the privacy page and inspected its 320px layout; no horizontal overflow.
 - Reviewed CSS for readable body type, at least 44px primary navigation/contact targets, visible keyboard focus, native disclosure controls, and light/dark color tokens.
+- GitHub Pages deployment [46644657134](https://github.com/hakanoo/remma-website/actions/runs/46644657134) succeeded. Opened the public support page and followed its navigation to the public privacy page before configuring the custom domain.
 
-UX review: direct contact and native questions are easy to discover; text reflows at the inspected widths. No blocking layout issue was found. Dark appearance, browser text enlargement, full VoiceOver use, email delivery, HTTPS, and production hosting have not been verified. No unrelated app UI changes were made. The app was not rebuilt because this preparation changes only website files.
+UX review: direct contact and native questions are easy to discover; text reflows at the inspected widths. No blocking layout issue was found. Dark appearance, browser text enlargement, full VoiceOver use, email delivery, and custom-domain HTTPS have not been verified. No unrelated app UI changes were made. The app was not rebuilt because this work changes only website files.
