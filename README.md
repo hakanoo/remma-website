@@ -14,6 +14,8 @@ Buildless HTML/CSS with Remma’s existing app icon. No JavaScript, analytics, c
 
 GitHub Pages uses `.github/workflows/pages.yml` to deploy `dist/` on changes to `main`. The custom domain is saved in repository Settings → Pages and HTTPS enforcement is enabled. With Actions publishing, `dist/CNAME` alone does not configure the custom domain. The privacy policy describes the inspected app code; review it when app behavior or providers change.
 
+Update `dist/sitemap.xml` when a canonical page is added or removed. Keep the source links in `dist/llms.txt` and the app facts in the homepage’s `MobileApplication` structured data current with the visible pages. The sitemap is advertised in `robots.txt`, which allows public crawling, including ChatGPT search.
+
 ## DNS and email
 
 Spaceship manages DNS through `launch1.spaceship.net` and `launch2.spaceship.net`. Website and email records were added without changing nameservers or unrelated records.

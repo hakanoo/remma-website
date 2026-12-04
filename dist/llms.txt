@@ -1,0 +1,14 @@
+# Remma
+
+> Remma is a reminder app for iPhone and iPad. It supports extra alerts for unfinished tasks, snoozing, calendar repeats, and repeats after completion.
+
+Remma requires iOS 18 or iPadOS 18 or later. Recurring reminders advance when the current occurrence is marked done. Extra alerts apply to that current occurrence. See the official pages below for setup instructions, current plan details, and privacy information.
+
+## Product and support
+
+- [Remma app overview and support](https://remma.hakanonder.dev/)
+- [Repeating reminders and extra alerts](https://remma.hakanonder.dev/guides/repeating-reminders/)
+- [Notification troubleshooting](https://remma.hakanonder.dev/#notifications)
+- [Completing and snoozing reminders](https://remma.hakanonder.dev/#snooze)
+- [Free and Remma Pro](https://remma.hakanonder.dev/#remma-pro)
+- [Privacy policy](https://remma.hakanonder.dev/privacy/)
